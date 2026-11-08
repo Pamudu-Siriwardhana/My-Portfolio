@@ -14,7 +14,6 @@ export default function HomePage() {
     { value: "2nd", label: "Year, BSc AI & Data Science" },
     { value: String(projects.length), label: projects.length === 1 ? "Project shipped" : "Projects shipped" },
     { value: String(certifications.length), label: "Certifications" },
-    { value: "6h", label: "Hackathon build, team of 4" },
   ];
 
   return (
@@ -69,7 +68,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Stats ── */}
-      <section aria-label="Highlights" className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+      <section aria-label="Highlights" className="mt-20 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="bg-ink-2/95 p-6">
             <p className="font-display text-3xl font-semibold text-white">{s.value}</p>
