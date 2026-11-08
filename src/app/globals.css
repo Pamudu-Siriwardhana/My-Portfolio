@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ── Theme: black · navy blue · gray ─────────────────────────── */
+@theme {
+  --color-ink: #05070d;        /* page background (near black) */
+  --color-ink-2: #0a0f1c;      /* raised surface */
+  --color-ink-3: #0f172a;      /* cards */
+  --color-navy: #0b1f4d;       /* deep navy */
+  --color-navy-2: #132c6b;     /* navy, lighter */
+  --color-accent: #3b6cf6;     /* navy-leaning blue accent */
+  --color-accent-soft: #7aa2ff;
+  --color-line: #1c2537;       /* borders */
+  --color-fg: #e6e9ef;         /* primary text */
+  --color-muted: #94a0b4;      /* secondary text (gray) */
+  --color-dim: #5d6779;        /* tertiary text */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); }
+    50% { box-shadow: 0 0 0 6px rgb(52 211 153 / 0); }
+  }
+}
+
+:root {
+  /* updated by <SpotlightCursor /> */
+  --cursor-x: 50vw;
+  --cursor-y: -400px;
+  --spot-opacity: 0;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+/* No background on body: the html background is enough, and a body
+   background would paint over the fixed spotlight layers (z-index -10). */
+body {
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(59 108 246 / 0.4);
+  color: #fff;
+}
+
+/* ── Background layers + cursor spotlight (effect "C") ──────── */
+
+/* Faint grid that is always there */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(148 160 180 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 160 180 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Brighter grid, revealed only around the cursor */
+.bg-grid-reveal {
+  background-image:
+    linear-gradient(rgb(122 162 255 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(122 162 255 / 0.22) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(260px circle at var(--cursor-x) var(--cursor-y), #000 0%, transparent 100%);
+  opacity: var(--spot-opacity);
+  transition: opacity 0.4s ease;
+}
+
+/* Soft navy-blue glow that follows the cursor */
+.bg-spotlight {
+  background: radial-gradient(
+    650px circle at var(--cursor-x) var(--cursor-y),
+    rgb(59 108 246 / 0.16),
+    rgb(19 44 107 / 0.1) 35%,
+    transparent 65%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 0.4s ease;
+}
+
+/* Static ambient navy glow at the top of every page */
+.bg-ambient {
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgb(19 44 107 / 0.45), transparent 70%),
+    radial-gradient(700px 400px at 95% 0%, rgb(11 31 77 / 0.5), transparent 70%);
+}
+
+/* ── Cards that light up where the cursor is ─────────────────── */
+.spot-card {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+.spot-card::before,
+.spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* glowing border */
+.spot-card::before {
+  padding: 1px;
+  background: radial-gradient(320px circle at var(--x) var(--y), rgb(122 162 255 / 0.75), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 1;
+}
+/* inner glow */
+.spot-card::after {
+  background: radial-gradient(420px circle at var(--x) var(--y), rgb(59 108 246 / 0.1), transparent 45%);
+  z-index: -1;
+}
+.spot-card:hover::before,
+.spot-card:hover::after {
+  opacity: 1;
+}
+
+/* Gradient text for headings */
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 10%, #a9c0ff 55%, #3b6cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,295 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  ALL WEBSITE CONTENT LIVES HERE.
+ *  Edit this file to update your details, add projects,
+ *  certifications or skills. No other file needs to change.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+export const profile = {
+  fullName: "Malliya Wadu Pamudu Dilmith Siriwardhana",
+  name: "Pamudu Siriwardhana",
+  firstName: "Pamudu",
+  title: "2nd Year AI & Data Science Undergraduate",
+  location: "Colombo, Western Province, Sri Lanka",
+  email: "siriwardanapamudu@gmail.com",
+  photo: "/images/profile.jpg",
+  tagline:
+    "I build full-stack applications and I'm learning to turn data into decisions with machine learning.",
+  bio: [
+    "I'm a second-year BSc (Hons) Artificial Intelligence and Data Science undergraduate at Robert Gordon University, studying through the Informatics Institute of Technology (IIT) in Colombo.",
+    "I have hands-on experience building full-stack Java web and desktop applications through a hackathon and university coursework, from Spring Boot platforms with AI features to JavaFX desktop systems with tested business logic.",
+    "I'm looking for an internship where I can apply my programming, database and problem-solving skills in a professional team and keep learning.",
+  ],
+  openToWork: true,
+};
+
+/**
+ * CV download.
+ * To update your CV: replace the file at public/cv/Pamudu-Siriwardhana-CV.pdf
+ * with your new PDF (keep the same file name). That's it.
+ */
+export const cv = {
+  path: "/cv/Pamudu-Siriwardhana-CV.pdf",
+  downloadName: "Pamudu-Siriwardhana-CV.pdf",
+};
+
+export type SocialKey = "github" | "linkedin" | "x" | "instagram" | "email";
+
+export const socials: { key: SocialKey; label: string; href: string; handle: string }[] = [
+  {
+    key: "github",
+    label: "GitHub",
+    href: "https://github.com/Pamudu-Siriwardhana",
+    handle: "Pamudu-Siriwardhana",
+  },
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/pamudu-siriwardhana-6366052b4/",
+    handle: "pamudu-siriwardhana",
+  },
+  { key: "x", label: "X", href: "https://x.com/p_a_m_u_d_u__", handle: "@p_a_m_u_d_u__" },
+  {
+    key: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/p_a_m_u_d_u__/",
+    handle: "@p_a_m_u_d_u__",
+  },
+  {
+    key: "email",
+    label: "Email",
+    href: "mailto:siriwardanapamudu@gmail.com",
+    handle: "siriwardanapamudu@gmail.com",
+  },
+];
+
+/**
+ * Skills. `icon` must be one of the names in src/components/SkillIcon.tsx.
+ */
+export type Skill = { name: string; icon: string };
+
+export const skillGroups: { title: string; skills: Skill[] }[] = [
+  {
+    title: "Languages",
+    skills: [
+      { name: "Python", icon: "python" },
+      { name: "R", icon: "r" },
+      { name: "Java", icon: "java" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "SQL", icon: "sql" },
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+    ],
+  },
+  {
+    title: "Tools & Frameworks",
+    skills: [
+      { name: "Spring Boot", icon: "springboot" },
+      { name: "Spring Security", icon: "springsecurity" },
+      { name: "JavaFX", icon: "javafx" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Maven", icon: "maven" },
+      { name: "JUnit 5", icon: "junit" },
+      { name: "REST APIs", icon: "api" },
+      { name: "Groq LLM API", icon: "ai" },
+    ],
+  },
+  {
+    title: "Soft Skills",
+    skills: [
+      { name: "Teamwork & Collaboration", icon: "team" },
+      { name: "Problem-Solving & Critical Thinking", icon: "idea" },
+      { name: "Adaptability", icon: "adapt" },
+    ],
+  },
+  {
+    title: "Spoken Languages",
+    skills: [
+      { name: "English", icon: "language" },
+      { name: "Sinhala", icon: "language" },
+    ],
+  },
+];
+
+/**
+ * Projects. To add one, copy an object below and change the values.
+ * `slug` becomes the page URL: /projects/<slug>
+ * `image` is optional: put the file in public/images/projects/
+ */
+export type Project = {
+  slug: string;
+  name: string;
+  subtitle: string;
+  date: string;
+  context: string;
+  summary: string;
+  description: string[];
+  highlights: string[];
+  stack: string[];
+  image?: string;
+  github?: string;
+  demo?: string;
+  youtubeId?: string;
+  team?: string;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "fixit",
+    name: "FixIT",
+    subtitle: "Marketplace and business toolkit for independent technicians",
+    date: "Oct 2026",
+    context: "Hack For Humanity, UCSC · 6-hour hackathon",
+    team: "Team of 4 · with Dilith Malinga, Supul and 1 other",
+    summary:
+      "Trusted technicians, on demand. Connects customers with admin-verified local technicians and gives independent technicians the tools to run their work.",
+    description: [
+      "Built in 6 hours at Hack For Humanity (UCSC) by a team of 4.",
+      "FixIT connects customers with admin-verified local technicians (electricians, plumbers, carpenters and more) and gives independent technicians the tools to run their work.",
+    ],
+    highlights: [
+      "Find technicians nearby on a map, filtered by profession, language, gender, budget, rating and distance",
+      "Describe a problem in English, Sinhala or Tamil and an AI model (Groq) suggests the right profession",
+      "Fair bidding: customer and technician negotiate inside admin-set price ranges per profession",
+      "Job status tracking, routes to the job, payment and payout records, a flat 10% service charge, ratings and public technician profiles",
+      "Role-based access for customers, technicians and admins, with document-based verification and BCrypt security",
+      "JUnit / MockMvc tests for the core flows",
+    ],
+    stack: [
+      "Java 17",
+      "Spring Boot 3",
+      "Spring Security",
+      "JPA",
+      "H2",
+      "Thymeleaf",
+      "JavaScript",
+      "Leaflet / OpenStreetMap",
+      "Groq API",
+      "Geoapify API",
+    ],
+    image: "/images/projects/fixit.jpg",
+    github: "https://github.com/Pamudu-Siriwardhana/FixIT",
+    demo: "https://youtu.be/4KDmBtv1X-o",
+    youtubeId: "4KDmBtv1X-o",
+    featured: true,
+  },
+  {
+    slug: "malabe-spares-depot",
+    name: "Malabe Spares Depot",
+    subtitle: "Inventory & POS desktop system",
+    date: "Jul 2026",
+    context: "University coursework",
+    summary:
+      "A JavaFX desktop application for inventory, dealer lookup and point-of-sale for a tuk-tuk and three-wheeler spare parts depot.",
+    description: [
+      "A standalone JavaFX desktop application that manages inventory, dealer networks and point-of-sale transactions for a spare parts depot.",
+    ],
+    highlights: [
+      "Inventory management, dealer lookup and point of sale with discount rules",
+      "Audit logging of business actions",
+      "Layered Model / DAO / Service / Controller architecture",
+      "Parser for legacy text data with mixed delimiters and date formats",
+      "JUnit 5 tests across 6 classes",
+    ],
+    stack: ["Java", "JavaFX", "Maven", "JUnit 5", "Git"],
+    github: "https://github.com/Pamudu-Siriwardhana/Java-CW",
+  },
+];
+
+export type Education = {
+  institution: string;
+  degree: string;
+  period: string;
+  details: string[];
+  current?: boolean;
+};
+
+export const education: Education[] = [
+  {
+    institution: "Robert Gordon University, UK · via Informatics Institute of Technology (IIT)",
+    degree: "BSc (Hons) Artificial Intelligence & Data Science",
+    period: "Jan 2026 – Present",
+    details: ["Currently in 2nd year", "Skills: Python, SQL, R, Java and more"],
+    current: true,
+  },
+  {
+    institution: "Dharmasoka College, Ambalangoda",
+    degree: "G.C.E. Advanced Level & Ordinary Level · Physical Sciences",
+    period: "Feb 2012 – Nov 2025",
+    details: [
+      "A/L subjects: Combined Mathematics, Physics, ICT",
+      "Activities: Table Tennis, Badminton",
+    ],
+  },
+];
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  date: string;
+  credentialId?: string;
+  /** Paste the "Show credential" link from LinkedIn here to make the card clickable. */
+  url?: string;
+  skills: string[];
+};
+
+export const certifications: Certification[] = [
+  {
+    name: "AI for Research and Insights",
+    issuer: "Google",
+    date: "Nov 2026",
+    credentialId: "8JT9PCXWV5H3",
+    skills: ["NotebookLM", "Google Gemini"],
+  },
+  {
+    name: "Supervised Machine Learning: Regression and Classification",
+    issuer: "DeepLearning.AI",
+    date: "Oct 2026",
+    credentialId: "DWMYYETODO4Z",
+    skills: ["Linear Regression", "Logistic Regression"],
+  },
+  {
+    name: "AI for Brainstorming and Planning",
+    issuer: "Google",
+    date: "Oct 2026",
+    credentialId: "KVVLBV0E0E2Q",
+    skills: ["NotebookLM"],
+  },
+  {
+    name: "AI Fundamentals",
+    issuer: "Google",
+    date: "Oct 2026",
+    credentialId: "UJZT0V1J4V79",
+    skills: ["Google Gemini"],
+  },
+  {
+    name: "Statistics Foundations 1: The Basics",
+    issuer: "LinkedIn",
+    date: "May 2026",
+    skills: ["Statistics"],
+  },
+  {
+    name: "Learning R (2019)",
+    issuer: "LinkedIn",
+    date: "May 2026",
+    skills: ["R (Programming Language)"],
+  },
+  {
+    name: "Computer Hardware Basics",
+    issuer: "Cisco",
+    date: "Jul 2025",
+    skills: ["Computer Hardware"],
+  },
+];
+
+export const activities: { role: string; detail: string }[] = [
+  {
+    role: "Participant, Hack For Humanity Hackathon (UCSC)",
+    detail: "Delivered a working full-stack prototype with a team of 4 in 6 hours",
+  },
+  { role: "Member, IEEE", detail: "Student member" },
+  { role: "School sports", detail: "Badminton and table tennis" },
+];
