@@ -6,12 +6,28 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+/**
+ * The public address of the site once it is deployed (no trailing slash).
+ * Used for SEO: canonical links, sitemap, social previews.
+ * Set NEXT_PUBLIC_SITE_URL in .env.local / your host, or edit the fallback.
+ */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+
 export const profile = {
   fullName: "Malliya Wadu Pamudu Dilmith Siriwardhana",
   name: "Pamudu Siriwardhana",
   firstName: "Pamudu",
+  lastName: "Siriwardhana",
+  /** Short roles that rotate in the hero. */
+  roles: [
+    "AI & Data Science Student",
+    "Full-Stack Java Developer",
+    "Machine Learning Learner",
+    "Hackathon Builder",
+  ],
+  university: "Robert Gordon University · IIT Colombo",
   title: "2nd Year AI & Data Science Undergraduate",
-  location: "Colombo, Western Province, Sri Lanka",
+  location: "Ambalangoda, Sri Lanka",
   email: "siriwardanapamudu@gmail.com",
   photo: "/images/profile.jpg",
   tagline:
@@ -85,15 +101,9 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: "Tools & Frameworks",
     skills: [
-      { name: "Spring Boot", icon: "springboot" },
-      { name: "Spring Security", icon: "springsecurity" },
       { name: "JavaFX", icon: "javafx" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
-      { name: "Maven", icon: "maven" },
-      { name: "JUnit 5", icon: "junit" },
-      { name: "REST APIs", icon: "api" },
-      { name: "Groq LLM API", icon: "ai" },
     ],
   },
   {
@@ -134,9 +144,34 @@ export type Project = {
   youtubeId?: string;
   team?: string;
   featured?: boolean;
+  /** Still being built: shows an "Ongoing" badge. Remove when it's finished. */
+  ongoing?: boolean;
+  /** Used by the filter chips in the Works section. */
+  categories: string[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "nutrition-analysis",
+    name: "Nutrition Analysis System",
+    subtitle: "Data-driven, personalised analysis of packaged food",
+    date: "2026",
+    context: "Group project",
+    ongoing: true,
+    summary:
+      "An ML and RAG-based web app that classifies packaged food nutrition, predicts health risk and purchase preference for each user, and recommends healthier alternatives.",
+    description: [
+      "Full title: Data Driven Personalised Packaged Food Nutrition Analysis System. This is a group project from 2026 and we are still building it.",
+    ],
+    highlights: [
+      "Classify the nutrition of packaged food",
+      "Predict health risk for each user",
+      "Predict each user's purchase preference",
+      "Recommend healthier alternatives",
+    ],
+    stack: ["Python", "XGBoost", "Flask", "React/Next.js", "MySQL"],
+    categories: ["Web App", "AI", "Machine Learning"],
+  },
   {
     slug: "fixit",
     name: "FixIT",
@@ -175,6 +210,7 @@ export const projects: Project[] = [
     demo: "https://youtu.be/4KDmBtv1X-o",
     youtubeId: "4KDmBtv1X-o",
     featured: true,
+    categories: ["Web App", "AI", "Hackathon"],
   },
   {
     slug: "malabe-spares-depot",
@@ -196,6 +232,7 @@ export const projects: Project[] = [
     ],
     stack: ["Java", "JavaFX", "Maven", "JUnit 5", "Git"],
     github: "https://github.com/Pamudu-Siriwardhana/Java-CW",
+    categories: ["Desktop App", "Coursework"],
   },
 ];
 

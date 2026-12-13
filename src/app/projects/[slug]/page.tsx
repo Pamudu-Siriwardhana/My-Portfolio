@@ -1,122 +1,190 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaArrowLeft, FaGithub, FaYoutube } from "react-icons/fa6";
-import { SectionTitle, Tag } from "@/components/ui";
-import { projects } from "@/data/profile";
+import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuPlay } from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
+import { profile, projects } from "@/data/profile";
+import OngoingBadge from "@/components/OngoingBadge";
+import ProjectVisual from "@/components/ProjectVisual";
+import Reveal from "@/components/Reveal";
+import { JsonLd, projectJsonLd } from "@/lib/seo";
 
-type Props = { params: Promise<{ slug: string }> };
+type Params = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export const dynamicParams = false;
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) return {};
-  return { title: project.name, description: project.summary };
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return {};
+  const title = `${p.name}: ${p.subtitle}`;
+  return {
+    title,
+    description: p.summary,
+    keywords: [p.name, ...p.stack, ...p.categories, profile.name],
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/projects/${p.slug}`,
+      title,
+      description: p.summary,
+      authors: [profile.name],
+      ...(p.image && { images: [{ url: p.image, width: 1280, height: 720, alt: `${p.name} screenshot` }] }),
+    },
+    twitter: { card: "summary_large_image", title, description: p.summary },
+  };
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  const index = projects.findIndex((x) => x.slug === slug);
+  if (index === -1) notFound();
+  const p = projects[index];
+  const next = projects[(index + 1) % projects.length];
+
+  const facts = [
+    ["Date", p.date],
+    ...(p.ongoing ? [["Status", "Ongoing"]] : []),
+    ["Context", p.context],
+    ...(p.team ? [["Team", p.team]] : []),
+  ];
 
   return (
-    <article>
-      <Link href="/projects" className="mb-10 inline-flex items-center gap-2 text-sm text-muted hover:text-white">
-        <FaArrowLeft aria-hidden className="size-3" /> All projects
-      </Link>
+    <>
+      <JsonLd data={projectJsonLd(p)} />
+      <div aria-hidden className="progress-bar fixed inset-x-0 top-0 z-[60] h-0.5 bg-fg" />
 
-      <header className="animate-rise max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent-soft">
-          {project.context} · {project.date}
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
-          <span className="text-gradient">{project.name}</span>
-        </h1>
-        <p className="mt-4 text-xl text-fg">{project.subtitle}</p>
-        {project.team && <p className="mt-2 text-sm text-dim">{project.team}</p>}
-        <div className="mt-7 flex flex-wrap gap-3">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-[#4d7bff]"
-            >
-              <FaGithub aria-hidden /> View code
-            </a>
-          )}
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/60 px-5 py-2.5 text-sm font-medium text-fg hover:border-accent/60"
-            >
-              <FaYoutube aria-hidden /> Watch demo
-            </a>
-          )}
-        </div>
-      </header>
-
-      <div className="animate-rise mt-12 overflow-hidden rounded-2xl border border-line bg-ink-3 [animation-delay:120ms]">
-        {project.youtubeId ? (
-          <div className="relative aspect-video">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
-              title={`${project.name} demo video`}
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 size-full"
-            />
-          </div>
-        ) : project.image ? (
-          <div className="relative aspect-video">
-            <Image src={project.image} alt={`${project.name} screenshot`} fill sizes="(min-width: 1152px) 1088px, 100vw" className="object-cover" />
-          </div>
-        ) : null}
-      </div>
-
-      <div className="mt-14 grid gap-12 md:grid-cols-[1fr_300px]">
-        <div>
-          <SectionTitle>Overview</SectionTitle>
-          <div className="space-y-4 text-lg leading-relaxed text-muted">
-            {project.description.map((d) => (
-              <p key={d.slice(0, 24)}>{d}</p>
+      <article className="frame">
+        <header className="frame-pad pb-14 pt-32 md:pt-40">
+          <nav aria-label="Breadcrumb" className="intro text-sm text-muted">
+            <Link href="/#work" className="group inline-flex items-center gap-2 hover:text-fg">
+              <LuArrowLeft aria-hidden className="size-4 transition-transform duration-500 group-hover:-translate-x-1" /> All work
+            </Link>
+          </nav>
+          <p className="intro mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-dim" style={{ "--delay": "100ms" } as React.CSSProperties}>
+            {p.ongoing && <OngoingBadge className="text-fg" />}
+            {p.categories.map((c) => (
+              <span key={c}>#{c.replace(/\s/g, "")}</span>
             ))}
+          </p>
+          <h1 className="intro mt-3 text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]" style={{ "--delay": "150ms" } as React.CSSProperties}>
+            {p.name}.
+          </h1>
+          <p className="intro mt-4 max-w-2xl text-[clamp(1.2rem,2.4vw,1.7rem)] font-medium leading-snug tracking-[-0.03em] text-muted" style={{ "--delay": "250ms" } as React.CSSProperties}>
+            {p.subtitle}
+          </p>
+          <div className="intro mt-8 flex flex-wrap gap-3" style={{ "--delay": "350ms" } as React.CSSProperties}>
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-solid" data-magnetic>
+                <SiGithub aria-hidden className="size-4" /> View code
+                <LuArrowUpRight aria-hidden className="btn-arrow size-4" />
+              </a>
+            )}
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn" data-magnetic>
+                <LuPlay aria-hidden className="size-4" /> Watch demo
+                <LuArrowUpRight aria-hidden className="btn-arrow size-4" />
+              </a>
+            )}
           </div>
+        </header>
 
-          <div className="mt-12">
-            <SectionTitle>Key features</SectionTitle>
-            <ul className="space-y-3">
-              {project.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-muted">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                  <span className="leading-relaxed">{h}</span>
-                </li>
+        <Reveal scale className="frame-pad">
+          <div className="group panel rounded-3xl p-3 md:p-4">
+            <ProjectVisual project={p} priority sizes="(min-width: 1216px) 1080px, 100vw" />
+          </div>
+        </Reveal>
+
+        <div className="frame-pad grid gap-12 py-20 md:grid-cols-[1fr_2fr] md:py-28">
+          <Reveal as="dl" className="space-y-6 text-sm">
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-dim">{k}</dt>
+                <dd className="mt-1">{v}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="text-dim">Stack</dt>
+              <dd className="mt-2 flex flex-wrap gap-1.5">
+                {p.stack.map((s) => (
+                  <span key={s} className="rounded-full bg-elev-2 px-2.5 py-1 text-xs text-muted">
+                    {s}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </Reveal>
+
+          <div>
+            <Reveal as="h2" className="text-sm text-muted">
+              Overview
+            </Reveal>
+            <Reveal delay={80} className="mt-4 space-y-4 text-xl leading-relaxed tracking-[-0.015em]">
+              <p>{p.summary}</p>
+              {p.description.map((d) => (
+                <p key={d} className="text-base text-muted">
+                  {d}
+                </p>
               ))}
-            </ul>
+            </Reveal>
+
+            <Reveal as="h2" className="mt-16 text-sm text-muted">
+              {p.ongoing ? "What it will do" : "What it does"}
+            </Reveal>
+            <ol className="mt-4 border-t border-line">
+              {p.highlights.map((h, i) => (
+                <Reveal
+                  as="li"
+                  key={h}
+                  delay={i * 60}
+                  className="group flex gap-6 border-b border-line py-5 transition-colors duration-300 hover:bg-elev md:px-2"
+                >
+                  <span className="font-mono text-xs text-dim transition-colors group-hover:text-fg">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="leading-relaxed text-muted transition-colors group-hover:text-fg">{h}</span>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </div>
 
-        <aside>
-          <div className="spot-card rounded-2xl border border-line bg-ink-2/80 p-6 md:sticky md:top-24">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-soft">Built with</h2>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.stack.map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
+        {p.youtubeId && (
+          <section aria-labelledby="demo-title" className="frame-pad pb-24">
+            <Reveal as="h2" id="demo-title" className="text-3xl font-semibold tracking-[-0.04em]">
+              Demo
+            </Reveal>
+            <Reveal scale delay={100} className="mt-8 overflow-hidden panel rounded-3xl">
+              <iframe
+                className="aspect-video w-full"
+                src={`https://www.youtube-nocookie.com/embed/${p.youtubeId}`}
+                title={`${p.name} demo video`}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </Reveal>
+          </section>
+        )}
+
+        {next.slug !== p.slug && (
+          <Link href={`/projects/${next.slug}`} className="group block border-t border-line">
+            <div className="frame-pad flex items-center justify-between gap-6 py-16 md:py-24">
+              <div>
+                <p className="text-sm text-muted">Next project</p>
+                <p className="mt-2 text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.05em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
+                  {next.name}
+                </p>
+              </div>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-line-strong transition-all duration-500 group-hover:bg-fg group-hover:text-bg md:size-20">
+                <LuArrowRight aria-hidden className="size-6 transition-transform duration-500 group-hover:-rotate-45" />
+              </span>
             </div>
-          </div>
-        </aside>
-      </div>
-    </article>
+          </Link>
+        )}
+      </article>
+    </>
   );
 }

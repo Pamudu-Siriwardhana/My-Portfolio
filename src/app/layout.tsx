@@ -1,49 +1,85 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
-import Navbar from "@/components/Navbar";
+import { Caveat, Geist_Mono, TikTok_Sans } from "next/font/google";
+import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import SectionRail from "@/components/SectionRail";
+import ButtonFx from "@/components/ButtonFx";
+import Loader from "@/components/Loader";
 import SpotlightCursor from "@/components/SpotlightCursor";
-import { profile } from "@/data/profile";
+import { themeScript } from "@/components/ThemeToggle";
+import { profile, siteUrl, socials } from "@/data/profile";
+import { seo } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const sans = TikTok_Sans({ subsets: ["latin"], variable: "--font-sans-face", display: "swap", adjustFontFallback: false, fallback: ["ui-sans-serif", "system-ui", "sans-serif"] });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap", weight: ["500"] });
+
+const xHandle = socials.find((s) => s.key === "x")?.handle;
 
 export const metadata: Metadata = {
-  title: {
-    default: `${profile.name} · AI & Data Science Undergraduate`,
-    template: `%s · ${profile.name}`,
-  },
-  description: `${profile.name}: ${profile.title} based in ${profile.location}. ${profile.tagline}`,
-  authors: [{ name: profile.name }],
+  metadataBase: new URL(siteUrl),
+  title: { default: seo.title, template: `%s · ${profile.name}` },
+  description: seo.description,
+  keywords: seo.keywords,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  publisher: profile.name,
+  category: "portfolio",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false },
   openGraph: {
-    title: profile.name,
-    description: profile.tagline,
-    type: "website",
-    images: [profile.photo],
+    type: "profile",
+    firstName: profile.firstName,
+    lastName: profile.lastName,
+    url: "/",
+    siteName: profile.name,
+    title: seo.title,
+    description: seo.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+    creator: xHandle,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#0a0a0a",
+  colorScheme: "dark light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
-      <body className="flex min-h-dvh flex-col font-sans">
-        <SpotlightCursor />
+    <html lang="en" className={`${sans.variable} ${geistMono.variable} ${caveat.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh">
+        <Loader />
         <a
           href="#main"
-          className="sr-only z-[60] rounded-md bg-accent px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[200] rounded-full bg-fg px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 pt-12 md:px-8 md:pt-20">
-          {children}
-        </main>
+        <Nav />
+        <SectionRail />
+        <main id="main">{children}</main>
         <Footer />
+        <ButtonFx />
+        <SpotlightCursor />
+        <div aria-hidden className="grain" />
       </body>
     </html>
   );

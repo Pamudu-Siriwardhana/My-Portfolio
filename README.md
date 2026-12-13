@@ -1,9 +1,9 @@
 # Pamudu Siriwardhana · Portfolio
 
 Personal portfolio website built with **Next.js**, **React**, **TypeScript** and **Tailwind CSS**.
-Black, navy-blue and gray theme with a cursor spotlight effect.
+Monochrome (near-black / off-white) one-page design with a light/dark toggle, scroll-reveal animations and button micro-interactions.
 
-Pages: Home · About · Projects (plus a page per project) · Education · Contact
+Home page sections: Hero · Works · Certifications · About & Journey · Stack · Contact, plus a case-study page per project (`/projects/<slug>`).
 
 ## Run it locally
 
@@ -28,6 +28,16 @@ Then open http://localhost:3000.
 | Add a skill                | Add it to a group in `skillGroups`. Icon names are listed in `src/components/icons.tsx`.                                 |
 | Change my photo            | Replace `public/images/profile.jpg`.                                                                                      |
 | Change bio, title, socials | Edit `profile` and `socials` in `profile.ts`.                                                                            |
+
+## SEO setup (before you deploy)
+
+Set the site's public address so canonical links, the sitemap, `robots.txt` and social previews use the right domain. In `.env.local` (and in your host's environment variables):
+
+```
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+The site already generates `sitemap.xml`, `robots.txt`, a web manifest, structured data (JSON-LD) for you and each project, and a social share image (`src/app/opengraph-image.tsx`).
 
 ## Contact form setup (one time)
 

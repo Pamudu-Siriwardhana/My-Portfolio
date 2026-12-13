@@ -1,82 +1,76 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * Cursor effect "C": a soft navy-blue spotlight that follows the mouse,
- * plus a grid that is revealed only around the cursor.
- *
- * It writes --cursor-x / --cursor-y on <html>; the CSS in globals.css
- * (.bg-spotlight, .bg-grid-reveal) does the drawing. The light trails the
- * mouse slightly for a smooth feel. Turned off on touch screens and when
- * the visitor prefers reduced motion.
+ * Spotlight cursor: a soft light follows the mouse and reveals a hidden dot
+ * grid behind the page, plus a small ring that replaces the arrow. The ring
+ * grows over anything clickable and shrinks on press. Only for mouse/trackpad
+ * users; touch devices and text fields keep the normal cursor.
  */
+const CLICKABLE = "a, button, [role='button'], [role='tab'], summary, label, select, input[type='range'], input[type='checkbox'], [data-magnetic]";
+const TEXT_FIELD = "input:not([type='range']):not([type='checkbox']), textarea, [contenteditable='true']";
+
 export default function SpotlightCursor() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer) return;
-
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const grid = gridRef.current;
+    const ring = ringRef.current;
+    if (!grid || !ring) return;
     const root = document.documentElement;
-    const target = { x: window.innerWidth / 2, y: -400 };
-    const current = { ...target };
-    let frame = 0;
-    let started = false;
+    root.classList.add("custom-cursor");
 
+    let x = -500,
+      y = -500,
+      raf = 0;
     const render = () => {
-      const ease = reduceMotion ? 1 : 0.14;
-      current.x += (target.x - current.x) * ease;
-      current.y += (target.y - current.y) * ease;
-      root.style.setProperty("--cursor-x", `${current.x.toFixed(1)}px`);
-      root.style.setProperty("--cursor-y", `${current.y.toFixed(1)}px`);
-      const done = Math.abs(target.x - current.x) < 0.3 && Math.abs(target.y - current.y) < 0.3;
-      frame = done ? 0 : requestAnimationFrame(render);
+      raf = 0;
+      grid.style.setProperty("--cx", `${x}px`);
+      grid.style.setProperty("--cy", `${y}px`);
+      ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     };
 
     const onMove = (e: PointerEvent) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      if (!started) {
-        // first move: jump straight to the pointer instead of sliding in
-        current.x = target.x;
-        current.y = target.y;
-        started = true;
-      }
-      root.style.setProperty("--spot-opacity", "1");
-      if (!frame) frame = requestAnimationFrame(render);
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX;
+      y = e.clientY;
+      const t = e.target as Element | null;
+      const inField = !!t?.closest?.(TEXT_FIELD);
+      ring.dataset.state = inField ? "hidden" : t?.closest?.(CLICKABLE) ? "hover" : "idle";
+      grid.dataset.on = "true";
+      ring.dataset.on = "true";
+      if (!raf) raf = requestAnimationFrame(render);
     };
-
-    const onLeave = () => root.style.setProperty("--spot-opacity", "0");
+    const onLeave = () => {
+      grid.dataset.on = "false";
+      ring.dataset.on = "false";
+    };
+    const onDown = () => ring.classList.add("is-down");
+    const onUp = () => ring.classList.remove("is-down");
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onLeave);
-
-    // Per-card glow: any element with .spot-card gets --x / --y relative to itself
-    const onCardMove = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>(".spot-card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--x", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--y", `${e.clientY - rect.top}px`);
-    };
-    document.addEventListener("pointermove", onCardMove, { passive: true });
-
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
     return () => {
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(raf);
+      root.classList.remove("custom-cursor");
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
-      document.removeEventListener("pointermove", onCardMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
     };
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="bg-ambient absolute inset-0" />
-      <div className="bg-grid absolute inset-0" />
-      <div className="bg-grid-reveal absolute inset-0" />
-      <div className="bg-spotlight absolute inset-0" />
-    </div>
+    <>
+      <div ref={gridRef} aria-hidden className="spotlight-grid" data-on="false" />
+      <div ref={ringRef} aria-hidden className="spotlight-ring" data-on="false" data-state="idle" />
+    </>
   );
 }
