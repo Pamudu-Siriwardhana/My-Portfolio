@@ -1,5 +1,7 @@
 # Pamudu Siriwardhana · Portfolio
 
+**Live site: [pamudusiriwardhana.dev](https://pamudusiriwardhana.dev)**
+
 Personal portfolio website built with **Next.js**, **React**, **TypeScript** and **Tailwind CSS**.
 Monochrome (near-black / off-white) one-page design with a light/dark toggle, scroll-reveal animations and button micro-interactions.
 
@@ -34,7 +36,7 @@ Then open http://localhost:3000.
 Set the site's public address so canonical links, the sitemap, `robots.txt` and social previews use the right domain. In `.env.local` (and in your host's environment variables):
 
 ```
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_SITE_URL=https://pamudusiriwardhana.dev
 ```
 
 The site already generates `sitemap.xml`, `robots.txt`, a web manifest, structured data (JSON-LD) for you and each project, and a social share image (`src/app/opengraph-image.tsx`).
