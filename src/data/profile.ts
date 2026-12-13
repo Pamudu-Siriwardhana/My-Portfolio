@@ -21,7 +21,6 @@ export const profile = {
   /** Short roles that rotate in the hero. */
   roles: [
     "AI & Data Science Student",
-    "Full-Stack Java Developer",
     "Machine Learning Learner",
     "Hackathon Builder",
   ],

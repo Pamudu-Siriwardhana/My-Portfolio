@@ -1,7 +1,7 @@
 import { certifications, education, profile, projects, siteUrl, skillGroups, socials, type Project } from "@/data/profile";
 
 export const seo = {
-  title: `${profile.name} · AI & Data Science Undergraduate & Full-Stack Developer`,
+  title: `${profile.name} · AI & Data Science Undergraduate`,
   shortTitle: profile.name,
   description: `${profile.name} is a second-year AI & Data Science undergraduate at Robert Gordon University (IIT Colombo), Sri Lanka, building full-stack Java and Spring Boot applications and learning machine learning.`,
   keywords: [
@@ -10,7 +10,6 @@ export const seo = {
     "AI and Data Science undergraduate",
     "Data Science student Sri Lanka",
     "Machine learning student",
-    "Full-stack Java developer",
     "Spring Boot developer",
     "Software engineering internship Sri Lanka",
     "IIT Colombo",
