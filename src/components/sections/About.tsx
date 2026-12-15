@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { LuMapPin } from "react-icons/lu";
 import { activities, certifications, education, profile, projects } from "@/data/profile";
+import DataViz from "../DataViz";
+import LocalTime from "../LocalTime";
 import Reveal from "../Reveal";
 
 const MOSAIC = 6;
@@ -60,10 +62,11 @@ export default function About() {
             <span className="text-5xl font-semibold tracking-[-0.05em]">{String(certifications.length).padStart(2, "0")}</span>
           </Reveal>
 
-          {/* animated dot field */}
-          <Reveal delay={240} className="focus-item relative row-span-2 overflow-hidden panel rounded-3xl max-md:col-span-2 max-md:row-span-1">
-            <div aria-hidden className="dot-field absolute inset-0" />
-            <p className="absolute bottom-5 left-6 right-6 text-sm text-muted">Turning data into decisions.</p>
+          {/* classification chart over a faint dot field */}
+          <Reveal delay={240} className="focus-item group relative row-span-2 overflow-hidden panel rounded-3xl max-md:col-span-2 max-md:row-span-1">
+            <div aria-hidden className="dot-field absolute inset-0 !opacity-20" />
+            <DataViz className="absolute right-3 top-3 h-[calc(100%-1.5rem)] w-[48%] md:inset-x-5 md:top-8 md:h-[calc(100%-6rem)] md:w-[calc(100%-2.5rem)]" />
+            <p className="absolute bottom-5 left-6 right-[52%] text-sm text-muted md:right-6">Turning data into decisions.</p>
           </Reveal>
 
           {/* hackathon screenshot, same treatment as the photo */}
@@ -85,7 +88,9 @@ export default function About() {
             </span>
             <span className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{profile.location}</span>
           </Reveal>
-          <Reveal delay={180} aria-hidden className="focus-item hidden panel-2 rounded-3xl md:block" />
+          <Reveal delay={180} className="focus-item flex flex-col justify-between panel rounded-3xl p-6">
+            <LocalTime />
+          </Reveal>
           <Reveal delay={240} className="focus-item flex flex-col justify-between panel rounded-3xl p-6">
             <span className="text-sm text-muted">Member</span>
             <span className="text-3xl font-semibold tracking-[-0.04em]">IEEE</span>
