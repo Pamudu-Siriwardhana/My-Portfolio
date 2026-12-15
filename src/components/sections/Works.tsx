@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { LuArrowUpRight, LuGalleryVerticalEnd, LuLayers, LuLayoutGrid, LuSparkles } from "react-icons/lu";
+import { LuArrowUpRight, LuGalleryVerticalEnd, LuGlobe, LuLayers, LuLayoutGrid, LuSparkles } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { projects } from "@/data/profile";
 import DeckView from "../DeckView";
@@ -30,7 +30,7 @@ export default function Works() {
       <div className="hr-cross" />
       <div className="frame-pad pb-8 pt-20 md:pt-28">
         <Reveal as="h2" id="work-title" className="text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
-          Works.
+          My Works.
         </Reveal>
 
         <Reveal delay={120} className="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -112,6 +112,12 @@ export default function Works() {
                       {p.github && (
                         <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`${p.name} source code on GitHub`}>
                           <SiGithub aria-hidden className="size-4" /> Code
+                          <LuArrowUpRight aria-hidden className="btn-arrow size-3.5" />
+                        </a>
+                      )}
+                      {p.live && (
+                        <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`Visit the live ${p.name}`}>
+                          <LuGlobe aria-hidden className="size-4" /> Visit
                           <LuArrowUpRight aria-hidden className="btn-arrow size-3.5" />
                         </a>
                       )}

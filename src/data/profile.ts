@@ -140,6 +140,8 @@ export type Project = {
   image?: string;
   github?: string;
   demo?: string;
+  /** Link to the live site, if it's online. */
+  live?: string;
   youtubeId?: string;
   team?: string;
   featured?: boolean;
@@ -232,6 +234,31 @@ export const projects: Project[] = [
     stack: ["Java", "JavaFX", "Maven", "JUnit 5", "Git"],
     github: "https://github.com/Pamudu-Siriwardhana/Java-CW",
     categories: ["Desktop App", "Coursework"],
+  },
+  {
+    slug: "portfolio",
+    name: "Portfolio Website",
+    subtitle: "The site you're looking at",
+    date: "Dec 2026",
+    context: "Personal project",
+    summary:
+      "My personal portfolio: a one-page, monochrome site with an illustrated avatar, scroll animations, a page for each project and an in-page CV preview.",
+    description: [
+      "Built with Next.js, React, TypeScript and Tailwind CSS. Every page is pre-rendered as static HTML and hosted on Vercel at pamudusiriwardhana.dev, and each push to the main branch on GitHub goes live automatically.",
+    ],
+    highlights: [
+      "Illustrated avatar whose eyes follow your cursor, over a falling-star background",
+      "Three ways to browse projects: showcase, grid and a swipeable card deck",
+      "Light and dark themes, scroll animations and button micro-interactions",
+      "CV preview inside the page, with open and download buttons",
+      "SEO built in: sitemap, robots.txt, structured data (JSON-LD) and a generated social share image",
+      "Spotlight cursor that switches off on touch screens and for visitors who prefer reduced motion",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    image: "/images/projects/portfolio.jpg",
+    github: "https://github.com/Pamudu-Siriwardhana/My-Portfolio",
+    live: "https://pamudusiriwardhana.dev",
+    categories: ["Web App", "Personal"],
   },
 ];
 
