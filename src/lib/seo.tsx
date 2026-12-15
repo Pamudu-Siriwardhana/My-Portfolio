@@ -11,7 +11,6 @@ export const seo = {
     "Data Science student Sri Lanka",
     "Machine learning student",
     "Spring Boot developer",
-    "Software engineering internship Sri Lanka",
     "IIT Colombo",
     "Robert Gordon University",
     "Ambalangoda",

@@ -19,7 +19,7 @@ export default function Contact() {
               <br />
               something.
             </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-muted">{profile.bio[2]}</p>
+            <p className="mt-6 max-w-md leading-relaxed text-muted">Have a question, an idea or a project in mind? Send me a message.</p>
           </Reveal>
           <Reveal delay={120} className="mt-10">
             <CopyEmail email={profile.email} />

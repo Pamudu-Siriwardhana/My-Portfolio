@@ -26,13 +26,10 @@ export default function About() {
           <h2 id="about-title" className="text-lg text-muted">
             About me
           </h2>
-          <p className="mt-6 max-w-4xl text-[clamp(1.5rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.035em]">
-            I code in Python, R and Java, speak English and Sinhala, and play badminton and table tennis.
-          </p>
         </Reveal>
         <div className="mt-8 grid max-w-4xl gap-4 text-muted md:grid-cols-2 md:gap-8">
           {profile.bio.map((p, i) => (
-            <Reveal as="p" key={i} delay={i * 100} className={`leading-relaxed ${i === 2 ? "md:col-span-2" : ""}`}>
+            <Reveal as="p" key={i} delay={i * 100} className="leading-relaxed">
               {p}
             </Reveal>
           ))}

@@ -92,7 +92,7 @@ export default function ContactForm() {
       <div className="relative">
         <input id="cf-subject" name="subject" maxLength={150} placeholder="Subject" className={field} />
         <label htmlFor="cf-subject" className={label}>
-          Subject (internship, collaboration…)
+          Subject (project, collaboration…)
         </label>
       </div>
       <div className="relative">

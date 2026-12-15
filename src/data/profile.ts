@@ -34,9 +34,7 @@ export const profile = {
   bio: [
     "I'm a second-year BSc (Hons) Artificial Intelligence and Data Science undergraduate at Robert Gordon University, studying through the Informatics Institute of Technology (IIT) in Colombo.",
     "I have hands-on experience building full-stack Java web and desktop applications through a hackathon and university coursework, from Spring Boot platforms with AI features to JavaFX desktop systems with tested business logic.",
-    "I'm looking for an internship where I can apply my programming, database and problem-solving skills in a professional team and keep learning.",
   ],
-  openToWork: true,
 };
 
 /**
