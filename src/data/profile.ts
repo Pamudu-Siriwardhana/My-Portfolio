@@ -140,6 +140,8 @@ export type Project = {
   demo?: string;
   /** Link to the live site, if it's online. */
   live?: string;
+  /** Link to a download page (e.g. GitHub releases), for apps people can install. */
+  download?: string;
   youtubeId?: string;
   team?: string;
   featured?: boolean;
@@ -150,6 +152,32 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "disk-cleaner",
+    name: "Disk Cleaner for Windows",
+    subtitle: "Safe disk cleanup and drive health for Windows 10 and 11",
+    date: "Dec 2026",
+    context: "Personal project",
+    summary:
+      "A Windows desktop app that shows how full, how hot and how healthy each drive is, finds files that are safe to delete, and only deletes after you confirm.",
+    description: [
+      "One self-contained DiskCleaner.exe: nothing to install and no Python needed. It runs as a normal user, without administrator rights.",
+      "Safety comes first. Every delete shows what will be removed and how much before it runs, large files go to the Recycle Bin so they can be restored, and the delete code refuses drive roots, Windows, Program Files and your user folders.",
+    ],
+    highlights: [
+      "Storage gauge for every drive, with used and free space",
+      "Live drive temperature with the drive's own warning limits and a 2-minute history chart",
+      "Health score from the drive's SMART data: life remaining, spare blocks, power-on time and media errors",
+      "Finds temp files, caches, crash dumps, Windows Update leftovers and your largest files, each labelled Safe to delete, Review first or Your files",
+      "Nothing is deleted without confirmation; large files go to the Recycle Bin and files in use are skipped",
+      "Read-only Windows API calls: disks are opened in query-only mode, and scans never follow links or download cloud files",
+    ],
+    stack: ["Python", "PySide6 (Qt)", "Windows API", "SMART", "PyInstaller", "PowerShell"],
+    image: "/images/projects/disk-cleaner.jpg",
+    github: "https://github.com/Pamudu-Siriwardhana/Disk-Cleaner-for-Windows",
+    download: "https://github.com/Pamudu-Siriwardhana/Disk-Cleaner-for-Windows/releases/latest",
+    categories: ["Desktop App", "Personal"],
+  },
   {
     slug: "nutrition-analysis",
     name: "Nutrition Analysis System",

@@ -20,6 +20,8 @@ export const wallpapers: Record<string, string> = {
     "radial-gradient(120% 90% at 10% 10%, rgb(214 38 95 / 0.55), transparent 55%), radial-gradient(90% 80% at 90% 90%, rgb(64 72 140 / 0.6), transparent 60%), linear-gradient(160deg, #1b1420, #0f1220)",
   "malabe-spares-depot":
     "radial-gradient(110% 90% at 85% 10%, rgb(222 150 60 / 0.5), transparent 55%), radial-gradient(90% 80% at 10% 95%, rgb(40 120 110 / 0.55), transparent 60%), linear-gradient(160deg, #1d1810, #0d1715)",
+  "disk-cleaner":
+    "radial-gradient(110% 90% at 12% 8%, rgb(49 87 181 / 0.6), transparent 55%), radial-gradient(90% 80% at 92% 95%, rgb(91 127 214 / 0.35), transparent 60%), linear-gradient(160deg, #0e1b3f, #05070d)",
   portfolio:
     "radial-gradient(110% 90% at 15% 10%, rgb(255 255 255 / 0.2), transparent 55%), radial-gradient(90% 80% at 90% 92%, rgb(110 125 160 / 0.4), transparent 60%), linear-gradient(160deg, #1b1b1e, #0d0d10)",
 };

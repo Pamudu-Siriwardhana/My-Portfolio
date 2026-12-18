@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { LuArrowUpRight, LuGalleryVerticalEnd, LuGlobe, LuLayers, LuLayoutGrid, LuSparkles } from "react-icons/lu";
+import { LuArrowUpRight, LuDownload, LuGalleryVerticalEnd, LuGlobe, LuLayers, LuLayoutGrid, LuSparkles } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { projects } from "@/data/profile";
 import DeckView from "../DeckView";
@@ -112,6 +112,12 @@ export default function Works() {
                       {p.github && (
                         <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`${p.name} source code on GitHub`}>
                           <SiGithub aria-hidden className="size-4" /> Code
+                          <LuArrowUpRight aria-hidden className="btn-arrow size-3.5" />
+                        </a>
+                      )}
+                      {p.download && (
+                        <a href={p.download} target="_blank" rel="noopener noreferrer" className="btn" aria-label={`Download ${p.name}`}>
+                          <LuDownload aria-hidden className="size-4" /> Download
                           <LuArrowUpRight aria-hidden className="btn-arrow size-3.5" />
                         </a>
                       )}

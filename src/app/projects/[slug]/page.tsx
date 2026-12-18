@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuGlobe, LuPlay } from "react-icons/lu";
+import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuDownload, LuGlobe, LuPlay } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { profile, projects } from "@/data/profile";
 import OngoingBadge from "@/components/OngoingBadge";
@@ -81,6 +81,12 @@ export default async function ProjectPage({ params }: Params) {
             {p.github && (
               <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn btn-solid" data-magnetic>
                 <SiGithub aria-hidden className="size-4" /> View code
+                <LuArrowUpRight aria-hidden className="btn-arrow size-4" />
+              </a>
+            )}
+            {p.download && (
+              <a href={p.download} target="_blank" rel="noopener noreferrer" className="btn" data-magnetic>
+                <LuDownload aria-hidden className="size-4" /> Download
                 <LuArrowUpRight aria-hidden className="btn-arrow size-4" />
               </a>
             )}
