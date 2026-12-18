@@ -30,10 +30,10 @@ export const profile = {
   email: "siriwardanapamudu@gmail.com",
   photo: "/images/profile.jpg",
   tagline:
-    "I build full-stack applications and I'm learning to turn data into decisions with machine learning.",
+    "I'm a tech enthusiast learning to turn data into decisions with machine learning.",
   bio: [
     "I'm a second-year BSc (Hons) Artificial Intelligence and Data Science undergraduate at Robert Gordon University, studying through the Informatics Institute of Technology (IIT) in Colombo.",
-    "I have hands-on experience building full-stack Java web and desktop applications through a hackathon and university coursework, from Spring Boot platforms with AI features to JavaFX desktop systems with tested business logic.",
+    "I'm a tech enthusiast with hands-on experience building Java web and desktop applications through a hackathon and university coursework, from Spring Boot platforms with AI features to JavaFX desktop systems with tested business logic.",
   ],
 };
 
@@ -349,7 +349,7 @@ export const certifications: Certification[] = [
 export const activities: { role: string; detail: string }[] = [
   {
     role: "Participant, Hack For Humanity Hackathon (UCSC)",
-    detail: "Delivered a working full-stack prototype with a team of 4 in 6 hours",
+    detail: "Delivered a working prototype with a team of 4 in 6 hours",
   },
   { role: "Member, IEEE", detail: "Student member" },
   { role: "School sports", detail: "Badminton and table tennis" },

@@ -3,13 +3,14 @@ import { certifications, education, profile, projects, siteUrl, skillGroups, soc
 export const seo = {
   title: `${profile.name} · AI & Data Science Undergraduate`,
   shortTitle: profile.name,
-  description: `${profile.name} is a second-year AI & Data Science undergraduate at Robert Gordon University (IIT Colombo), Sri Lanka, building full-stack Java and Spring Boot applications and learning machine learning.`,
+  description: `${profile.name} is a second-year AI & Data Science undergraduate at Robert Gordon University (IIT Colombo), Sri Lanka, and a tech enthusiast building Java and Spring Boot applications and learning machine learning.`,
   keywords: [
     profile.name,
     "Pamudu",
     "AI and Data Science undergraduate",
     "Data Science student Sri Lanka",
     "Machine learning student",
+    "Tech enthusiast",
     "Spring Boot developer",
     "IIT Colombo",
     "Robert Gordon University",

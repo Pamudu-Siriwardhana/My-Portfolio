@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { LuMapPin } from "react-icons/lu";
-import { activities, certifications, education, profile, projects } from "@/data/profile";
+import { LuArrowUpRight, LuMapPin } from "react-icons/lu";
+import { activities, certifications, education, profile, projects, socials } from "@/data/profile";
+import { socialIcons } from "../icons";
 import DataViz from "../DataViz";
 import LocalTime from "../LocalTime";
 import Reveal from "../Reveal";
@@ -34,6 +35,20 @@ export default function About() {
             </Reveal>
           ))}
         </div>
+        <Reveal delay={200} className="mt-8 flex flex-wrap gap-2">
+          {socials
+            .filter((s) => s.key === "github" || s.key === "linkedin")
+            .map((s) => {
+              const Icon = socialIcons[s.key];
+              return (
+                <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer me" className="btn btn-sm" aria-label={`${s.label} (${s.handle})`}>
+                  <Icon aria-hidden className="size-3.5" />
+                  {s.label}
+                  <LuArrowUpRight aria-hidden className="btn-arrow size-3.5" />
+                </a>
+              );
+            })}
+        </Reveal>
 
         {/* Bento tiles */}
         <div className="focus-group mt-16 grid auto-rows-[150px] grid-cols-2 gap-4 md:auto-rows-[190px] md:grid-cols-4">

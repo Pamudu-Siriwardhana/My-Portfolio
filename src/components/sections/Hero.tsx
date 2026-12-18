@@ -64,7 +64,7 @@ export default function Hero() {
             Hi, I&apos;m {profile.name}
           </h1>
           <p className="intro mt-4 font-medium text-fg" style={d(800)}>
-            I build full-stack applications
+            I&apos;m a tech enthusiast
           </p>
           <p className="intro mt-1 text-muted" style={d(900)}>
             and I&apos;m learning to turn data into decisions with machine learning.
